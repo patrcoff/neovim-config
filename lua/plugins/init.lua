@@ -213,7 +213,22 @@ local builtin_plugins = {
         enabled = true,
       },
     },
-    config = function() require("gitlab").setup() end,
+    config = function()
+      require("gitlab").setup(
+        {
+          code_suggestions = {
+            auto_filetypes = { 'go', 'python', 'terraform' },
+            ghost_text = {
+              enabled = false, -- ghost text is an experimental feature
+              toggle_enabled = "<C-h>",
+              accept_suggestion = "<C-l>",
+              clear_suggestions = "<C-k>",
+              stream = true,
+            },
+          },
+        }
+      )
+    end,
   }
 }
 
