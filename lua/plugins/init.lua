@@ -217,9 +217,9 @@ local builtin_plugins = {
       require("gitlab").setup(
         {
           code_suggestions = {
-            auto_filetypes = { 'go', 'python', 'terraform' },
+            auto_filetypes = { 'lua', 'go', 'python', 'terraform' },
             ghost_text = {
-              enabled = false, -- ghost text is an experimental feature
+              enabled = true, -- ghost text is an experimental feature
               toggle_enabled = "<C-h>",
               accept_suggestion = "<C-l>",
               clear_suggestions = "<C-k>",
@@ -228,6 +228,7 @@ local builtin_plugins = {
           },
         }
       )
+      vim.cmd("GitLabCodeSuggestionsStart")
     end,
   }
 }

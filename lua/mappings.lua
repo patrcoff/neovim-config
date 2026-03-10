@@ -36,11 +36,11 @@ map("n", "<leader>wl", "<C-w>l", { desc = "switch window down" })
 -- 	vim.notify("Nvim configuration reloaded!", vim.log.levels.INFO)
 -- end
 function _G.reload_config()
-    local reload = require("plenary.reload").reload_module
-    reload("me", false)
+  local reload = require("plenary.reload").reload_module
+  reload("me", false)
 
-    dofile(vim.env.MYVIMRC)
-    vim.notify("Nvim configuration reloaded!", vim.log.levels.INFO)
+  dofile(vim.env.MYVIMRC)
+  vim.notify("Nvim configuration reloaded!", vim.log.levels.INFO)
 end
 
 map("n", "rr", _G.reload_config, { desc = "Reload configuration without restart nvim" })
@@ -54,16 +54,16 @@ map("n", "<leader>fh", builtin.help_tags, { desc = "Open Telescope to show help"
 map("n", "<leader>fo", builtin.oldfiles, { desc = "Open Telescope to list recent files" })
 map("n", "<leader>cm", builtin.git_commits, { desc = "Open Telescope to list git commits" })
 -- NvimTree
-map("n", "<leader>n", ":NvimTreeToggle<CR>", { desc = "Toggle NvimTree sidebar" }) -- open/close
-map("n", "<leader>nr", ":NvimTreeRefresh<CR>", { desc = "Refresh NvimTree" }) -- refresh
+map("n", "<leader>n", ":NvimTreeToggle<CR>", { desc = "Toggle NvimTree sidebar" })    -- open/close
+map("n", "<leader>nr", ":NvimTreeRefresh<CR>", { desc = "Refresh NvimTree" })         -- refresh
 map("n", "<leader>nf", ":NvimTreeFindFile<CR>", { desc = "Search file in NvimTree" }) -- search file
 
 -- LSP
 map(
-    "n",
-    "<leader>gm",
-    function() require("conform").format { lsp_fallback = true } end,
-    { desc = "General Format file" }
+  "n",
+  "<leader>gm",
+  function() require("conform").format { lsp_fallback = true } end,
+  { desc = "General Format file" }
 )
 
 -- global lsp mappings
@@ -75,6 +75,10 @@ map("v", "mm", "gc", { desc = "Toggle comment", remap = true })
 
 -- Terminal
 map("n", "tt", function()
-    local height = math.floor(vim.o.lines / 2)
-    cmd("belowright split | resize " .. height .. " | terminal")
+  local height = math.floor(vim.o.lines / 2)
+  cmd("belowright split | resize " .. height .. " | terminal")
 end, { noremap = true, silent = true })
+
+-- Gitlab
+-- Toggle Code Suggestions on/off with Control-G in normal mode:
+map('n', '<leader>G', '<Plug>(GitLabToggleCodeSuggestions)')
